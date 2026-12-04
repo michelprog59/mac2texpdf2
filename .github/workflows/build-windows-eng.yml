@@ -5,11 +5,11 @@ on:
   push:
     branches: [ main ]
     paths:
-      - 'mac2texpdf4-eng-w.py'
+      - 'mac2texpdf5-eng-w.py'
       - '.github/workflows/build-windows-eng.yml'
 
 jobs:
-  build-windows-eng:
+  build-windows:
     runs-on: windows-latest
 
     steps:
@@ -32,12 +32,12 @@ jobs:
           --windows-console-mode=disable
           --assume-yes-for-downloads
           --output-dir=build
-          --output-filename=mac2texpdf4-eng-w.exe
-          mac2texpdf4-eng-w.py
+          --output-filename=mac2texpdf5-eng-w.exe
+          mac2texpdf5-eng-w.py
 
       - name: Upload executable
         uses: actions/upload-artifact@v4
         with:
-          name: mac2texpdf4-eng-w
-          path: build/mac2texpdf4-eng-w.exe
+          name: mac2texpdf5-eng-w
+          path: build/mac2texpdf5-eng-w.exe
           if-no-files-found: error
