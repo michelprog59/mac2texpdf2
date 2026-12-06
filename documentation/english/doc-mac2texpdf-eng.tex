@@ -1,0 +1,329 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage[english]{babel}
+\usepackage[left=2cm,right=2cm,top=1.5cm,bottom=2cm]{geometry}
+\usepackage{fancyhdr}
+\usepackage{amsmath,amsfonts,amssymb}
+\usepackage{lastpage}
+\usepackage{times}
+\usepackage{epsfig}
+\usepackage[useregional]{datetime2}
+\usepackage{xcolor,soul}
+\usepackage{tikz,tkz-tab}
+\usepackage{tabularx}
+\usepackage{moreverb}
+\usepackage{hyperref}
+\usepackage{makeidx}
+\makeindex
+\usepackage{multicol}
+\usepackage[tikz]{bclogo}
+\usepackage{array}
+\usepackage[shortlabels]{enumitem}
+\setlist[itemize,1]{label=\textbullet}
+\setlist[itemize,2]{label=$\diamondsuit$}
+\renewcommand{\headrulewidth}{0.0pt}
+\renewcommand{\footrulewidth}{0.5pt}
+\setlength{\parindent}{0pt}
+\newcounter{num}
+\renewcommand{\thenum}{\Roman{num}}
+\newcommand{\exo}{\addtocounter{num}{1}{\noindent\textbf{Exercise~\thenum~:}}}
+\newenvironment{exercice}{\exo}{\vspace{0.4cm}}
+\newcommand{\version}{5.0}
+
+\begin{document}
+\pagestyle{fancy}\lhead{}\chead{}\rhead{}
+\rfoot{\small{\thepage/\pageref{LastPage}}}
+\cfoot{Version \version}
+\lfoot{mac2texpdf5 software}
+\setcounter{tocdepth}{2}
+\renewcommand*{\contentsname}{Contents}
+
+\fbox{\makebox[\textwidth][c]{\textbf{\LARGE mac2texpdf5 Software Documentation}}}
+\begin{center}
+{\large\textbf{Version \version{} -- \today}\\
+Author: Michel Gosse, michel.gosse@free.fr}
+\end{center}
+%\tableofcontents
+
+\section*{Overview}
+This software is a utility that allows you to enter Maxima commands, either by typing them directly, by copying and pasting them, or by importing a \texttt{.mac} file containing Maxima commands. It generates a PDF file containing the entered commands and the results calculated by Maxima. It also allows you to export the \LaTeX{} file used to generate the PDF, together with the document images, to a folder of your choice.
+
+Since version 5.0, the same document can also be generated as an HTML page (formulas are displayed with MathJax), the commands of the editor can be saved to a \texttt{.mac} file, and four graphics assistants help to write \texttt{draw2d} and \texttt{draw3d} commands without knowing their syntax.
+
+\subsection*{Screenshots}
+
+\begin{center}
+\includegraphics[width=0.30\textwidth]{mac01.png}%
+\end{center}
+
+Example of a generated document, as PDF output (left) and as HTML output (right):
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.65\textwidth]{mac2texpdf_pdf_html.png}
+\end{figure}
+
+\subsection*{How the software works}
+The software sends commands to the Maxima computer algebra system (each command must end with either \verb|;| or \verb|$|). Maxima executes them and returns the results in \LaTeX{} format. The software retrieves these data and lays them out in a \LaTeX{} document, which is then compiled using \texttt{pdflatex}. For the HTML export, a dedicated copy of this \LaTeX{} document is converted with \texttt{make4ht} (TeX4ht): the PDF generation is not affected. It is a Python script, also available as an executable for Windows or Linux.
+
+\subsection*{Comparison with wxMaxima}
+This utility is a lightweight, fast tool for quickly producing a high-quality document containing the results calculated by Maxima from user-entered commands, in PDF, \LaTeX{} or HTML format. It does not offer the full capabilities of wxMaxima and is not suitable for solving complex exercises. For example, it can be used to generate a document containing calculations performed by Maxima, which can then be incorporated into a larger document.
+
+\subsection*{Requirements}
+The software requires:
+\begin{enumerate}
+\item Maxima.
+\item Gnuplot.
+\item A \LaTeX{} distribution including the following packages: \texttt{xcolor}, \texttt{listings}, \texttt{datetime2}, \texttt{babel}, \texttt{geometry}, \texttt{fancyhdr}, \texttt{lastpage}, \texttt{graphicx}, \texttt{mathtools}, \texttt{amsmath}, \texttt{amsfonts}, \texttt{amssymb}.
+\item If you wish to use the source version (the Python script), Python must also be installed on your computer.
+\item \emph{Optional, for the HTML export only}: the \texttt{make4ht} command (TeX4ht). It needs to find \texttt{latex}, \texttt{tex4ht} and \texttt{t4ht}, which a standard TeX Live installation provides. Without \texttt{make4ht}, everything else works normally.
+\end{enumerate}
+\emph{Installation instructions for each operating system are provided below.}
+
+\section*{Installation on Windows}
+\subsection*{Step 1: Install Maxima}
+$\blacktriangleright$ Download and install Maxima (version 5.49.0):
+\begin{center}
+\footnotesize
+\url{https://sourceforge.net/projects/maxima/files/Maxima-Windows/5.49.0-Windows/}
+\end{center}
+\textit{Note}: Gnuplot is installed automatically along with Maxima.
+
+The installer does not add Maxima to the PATH. You have two options:
+\begin{itemize}
+\item \textbf{Option A (simplest)}: do not modify the PATH, and give the path of \texttt{maxima.bat} in the \textbf{Configure} window of the software (see the ``Configuration'' section below).
+\item \textbf{Option B}: add Maxima to the PATH by editing the environment variables:
+\end{itemize}
+\begin{enumerate}
+\item Open Settings: Windows key + I.
+\item Go to System $\rightarrow$ About.
+\item Click Advanced system settings.
+\item In the window that opens, click the Environment Variables button at the bottom.
+\item Select PATH and click Edit.
+\item Add the following two entries at the end of the list (adapt them to the folder where Maxima is installed):\\
+\verb|C:\maxima-5.49.01\bin|\\
+\verb|C:\maxima-5.49.01\gnuplot\bin|
+\item Click OK as many times as needed to close all the windows.
+\end{enumerate}
+
+\subsection*{Step 2: Install a \LaTeX{} distribution}
+If \LaTeX{} is already installed, check that the following packages are installed: \texttt{xcolor}, \texttt{listings}, \texttt{datetime2}, \texttt{babel}, \texttt{geometry}, \texttt{fancyhdr}, \texttt{lastpage}, \texttt{graphicx}, \texttt{mathtools}, \texttt{amsmath}, \texttt{amsfonts}, \texttt{amssymb}.
+
+Otherwise, download and install the TeX Live distribution (it automatically installs all the required packages and updates the PATH):
+\begin{center}
+\url{https://tug.org/texlive/windows.html}
+\end{center}
+TeX Live also provides \texttt{make4ht}, needed for the HTML export.
+
+\subsection*{Optional step 3: Install Python}
+If you wish to use the Python script rather than the executable, you need to install Python (the installation also adds it to the PATH automatically).
+\begin{center}
+\url{https://www.python.org/downloads/windows/}
+\end{center}
+
+\subsection*{Step 4: Download mac2texpdf5-eng-w.exe}
+Download the Windows version, either from the releases of the GitHub repository or from:
+\begin{center}
+\url{https://maxima-french-doc.fr/interfaces/}
+\end{center}
+Unzip the downloaded file, then double-click the extracted Windows executable (named \texttt{mac2texpdf5-eng-w.exe} for the English version and \texttt{mac2texpdf5-w.exe} for the French version).
+
+Windows may display a warning indicating that the software is not certified. To run it, you need to allow the unknown application to run.
+
+\textbf{Python alternative: download the mac2texpdf5-eng-w.py script}
+
+After unzipping the file, open a command prompt, navigate to the folder containing the Python file, and enter:
+\begin{verbatim}
+python3 mac2texpdf5-eng-w.py
+\end{verbatim}
+
+\section*{Installation on Linux}
+\subsection*{Step 1: Install Maxima}
+If Maxima is not installed, you can either install it using your distribution's package manager or download it from:
+\begin{center}
+\url{https://sourceforge.net/projects/maxima/files/Maxima-Linux/5.49.0-Linux/}
+\end{center}
+The PATH is configured automatically, unlike on Windows.
+
+\subsection*{Step 2: Install \LaTeX{}}
+Use your distribution's package manager. Perform a full installation to obtain all the required packages. Otherwise, they are included in the \texttt{texlive-latex-extra} package.
+
+For the HTML export, check that the \texttt{make4ht} command is available (\texttt{make4ht --help}). It is provided by TeX Live; depending on your distribution, it may be in a separate package.
+
+\subsection*{Optional step 3: Install Python}
+If you wish to use the Python script rather than the binary, install Python using your distribution's package manager.
+
+\subsection*{Step 4: Download mac2texpdf5-eng.bin}
+Download the Linux version, either from the releases of the GitHub repository or from:
+\begin{center}
+\url{https://maxima-french-doc.fr/interfaces/}
+\end{center}
+Unzip the downloaded file, then double-click the extracted Linux binary (named \texttt{mac2texpdf5-eng.bin} for the English version and \texttt{mac2texpdf5.bin} for the French version).
+
+\textbf{Python alternative: download the mac2texpdf5-eng.py script}
+
+After unzipping the file, open a terminal, navigate to the folder containing the Python file, and enter:
+\begin{verbatim}
+python3 mac2texpdf5-eng.py
+\end{verbatim}
+
+\subsection*{macOS}
+No version is provided for the moment. A first test met configuration problems (notably with the Maxima installation) and could not be continued for lack of testers. Contributions are welcome.
+
+\section*{Using mac2texpdf5}
+The software is very simple to use:
+\begin{itemize}
+\item Enter a series of Maxima commands in the text area. \emph{Each command must end with \texttt{;} or \texttt{\$}.}
+\item Choose the font size for the generated PDF. If there are plots, choose their scale (between 0 and 1).
+\item Click \textbf{GENERATE PDF}.
+\item Then click \textbf{View PDF}.
+\item To save the PDF and the corresponding \LaTeX{} file, together with the document images, click the \textbf{Export folder (TeX + Images + PDF)} button.
+\end{itemize}
+
+\subsection*{The buttons}
+\begin{center}
+\begin{tabular}{|l|p{11.5cm}|}
+\hline
+\textbf{Row} & \textbf{Buttons} \\ \hline
+1 (PDF) & Import .mac, View PDF, Export folder (TeX + Images + PDF)\ldots \\ \hline
+2 (HTML) & Generate HTML, View HTML, Export folder (HTML + Images)\ldots \\ \hline
+3 & Export .mac, Configure, Quit \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{itemize}
+\item \textbf{Import .mac} lets you choose a Maxima \texttt{.mac} file: all the commands of the file are copied into the editor.
+\item \textbf{Export .mac} saves the content of the editor into a \texttt{.mac} file, with the name and folder of your choice.
+\item \textbf{Generate HTML} builds an HTML version of the document. The \textbf{View HTML} and \textbf{Export folder (HTML + Images)\ldots} buttons are enabled once the HTML has been generated. The HTML export goes to a separate folder, chosen by the user (suggested name: \texttt{export\_html}).
+\end{itemize}
+
+\subsection*{HTML export}
+Formulas are displayed with MathJax~4, with automatic line breaking of long formulas. Maxima graphics and accented characters are supported. \emph{An Internet connection is needed to display the formulas}, since MathJax is loaded from a remote server. The HTML export requires \texttt{make4ht}; if it is missing, the software says so, and the PDF generation is not affected.
+
+\subsection*{Graphics assistants}
+Four buttons above the editor help to write graphics commands: \textbf{2D Curve}, \textbf{2D Parametric Curve}, \textbf{3D Surface} and \textbf{3D Curve}.
+
+Each one opens a form in which required fields are marked with an asterisk (*). The Maxima code (\texttt{draw2d} or \texttt{draw3d}) is built live while you fill in the form, and the \textbf{Insert} button puts it into the editor at the cursor position. The code is only offered when the form is valid. Options include the title, the frame, the color and thickness of the curve, the number of points, the grid and the axes; the 3D surface assistant adds height coloring and view angles.
+
+\subsection*{Configuration}
+The \textbf{Configure} button opens a window where you give the command or the full path of Maxima, pdflatex and make4ht (optional). This is useful when one of them is not in the PATH. The settings are saved in:
+\begin{itemize}
+\item Linux: \verb|~/.mac2texpdf/mac2texpdf.conf|
+\item Windows: \verb|%APPDATA%\mac2texpdf\mac2texpdf.conf|
+\end{itemize}
+Note: \texttt{make4ht} launches other programs itself (latex, tex4ht, t4ht), which must be reachable through the PATH; with TeX Live or MiKTeX, this is normally done by the installation.
+
+\subsection*{A point to note}
+Since mac2texpdf5 does not number Maxima inputs and outputs, you cannot use \verb|%n| to refer to the result of Maxima calculation number $n$. However, \verb|%| is recognized and refers to the result of the previous calculation. For example:
+\begin{verbatim}
+solve(a*x^2-1=0,x);
+subst(5,a,%);
+\end{verbatim}
+
+A loop such as \verb|for ... do wxplot2d(...)| keeps only one image per command.
+
+\section*{What's new in version 5.0 compared with version 4.0}
+\subsection*{Graphics assistants}
+\begin{itemize}
+\item Four new buttons above the editor: \textbf{2D Curve}, \textbf{2D Parametric Curve}, \textbf{3D Surface} and \textbf{3D Curve}.
+\item Each button opens a form. The Maxima code is rebuilt live at every change, and the \textbf{Insert} button puts it into the editor at the cursor position.
+\item Required fields are marked with an asterisk. The code is only offered when the form is valid.
+\end{itemize}
+
+\subsection*{HTML export}
+\begin{itemize}
+\item Three new buttons: \textbf{Generate HTML}, \textbf{View HTML} and \textbf{Export folder (HTML + Images)\ldots}. The last two are disabled until the HTML has been generated.
+\item The conversion uses \texttt{make4ht} (TeX4ht) on a dedicated copy of the \LaTeX{} file. The existing PDF/\LaTeX{} generation is not modified.
+\item Formulas are displayed with MathJax~4, with automatic line breaking of long formulas. Maxima graphics and accented characters are supported.
+\item The HTML export has its own export folder, chosen by the user (suggested name: \texttt{export\_html}).
+\item An Internet connection is needed to display the formulas.
+\end{itemize}
+
+\subsection*{\texttt{.mac} export}
+\begin{itemize}
+\item New \textbf{Export .mac} button: saves the content of the editor into a \texttt{.mac} file, with the name and folder of your choice.
+\end{itemize}
+
+\subsection*{Configuration and interface}
+\begin{itemize}
+\item The \textbf{Configure} window now also accepts the command or path of \texttt{make4ht}. This field is optional: the PDF generation works without it. Existing configuration files remain compatible.
+\item The buttons are now arranged in a grid of three rows and three columns, with aligned columns.
+\end{itemize}
+
+\subsection*{Bug fixes}
+\begin{itemize}
+\item A user-defined function that draws a plot (for example a function calling \texttt{wxplot2d}) now produces its image in the document.
+\item Function definitions (\verb|:=| and \texttt{define}) are no longer mistaken for plot commands.
+\end{itemize}
+
+\section*{What's new in version 4.0 compared with version 3.0}
+\begin{itemize}
+\item New \textbf{Configure} button: the paths of Maxima and \texttt{pdflatex} can be set in a dialog and are saved in a configuration file. It is no longer necessary to add them to the PATH.
+\end{itemize}
+
+\section*{What's new in version 3.0 compared with version 2.0}
+\subsection*{Maxima input}
+\begin{itemize}
+\item \textbf{Previous result \texttt{\%}}: \verb|%| now refers to the result of the previous command (for example, \verb|(x+1)^2;| followed by \verb|expand(%);|). Constants such as \verb|%pi|, \verb|%e| and \verb|%i|, and strings containing \verb|%|, are left unchanged.
+\item \textbf{Multi-line commands}: a command can span several lines. It ends at the first \verb|;| or \verb|$| outside a string or a comment. Several commands on the same line are also accepted.
+\item \textbf{Comments}: \verb|/* ... */| comments, including nested and multi-line comments, are ignored. Lines starting with \verb|*|, \verb|%%| or \verb|#| are also treated as comments.
+\item \textbf{\texttt{\$} terminator}: commands ending with \verb|$| are accepted. The \verb|AFFICHER_RESULTAT_DOLLAR| option controls whether their result is displayed (\verb|SHOW_RESULT_FOR_DOLLAR| in the English version).
+\item \textbf{Importing \texttt{.mac} files}: a new \textbf{Import .mac} button loads a Maxima file into the editor. UTF-8, cp1252 and Latin-1 encodings are detected.
+\item \textbf{Select all}: \texttt{Ctrl+A} (\texttt{Cmd+A} on macOS) works in the editor.
+\end{itemize}
+
+\subsection*{Graphics}
+\begin{itemize}
+\item wxMaxima commands are converted automatically: \texttt{wxdraw2d}, \texttt{wxdraw3d}, \texttt{wxdraw}, \texttt{wxplot2d}, \texttt{wxplot3d}, \verb|wximplicit_plot| and \verb|wxcontour_plot|.
+\item Support for \verb|implicit_plot|, \verb|contour_plot| and \texttt{draw} with several scenes.
+\end{itemize}
+
+\subsection*{PDF / \LaTeX{} output}
+\begin{itemize}
+\item \textbf{Colored labels}: \emph{Command} in blue, \emph{Result} in dark red and \emph{Output} in green.
+\item \textbf{Output from \texttt{print}, \texttt{printf}, \texttt{disp}, \texttt{display}, \texttt{for}, \texttt{while}\ldots}: this is now captured and displayed in an \emph{Output} block (it was previously lost). The returned value is no longer repeated as a \emph{Result}.
+\item \textbf{Maxima messages} (errors, for example): displayed in the \emph{Output} block.
+\item \textbf{Function definitions} (\texttt{define}, \texttt{:=}): displayed as plain text, without the trailing \verb|;|, and with normal spacing.
+\item \textbf{Long lists}: split into lines of 10 complete elements. This fixes a \LaTeX{} compilation error involving elements such as \verb|\frac{5\pi}{6}| produced by Maxima.
+\item Commands containing backslashes or quotation marks are displayed correctly.
+\end{itemize}
+
+\subsection*{Platforms and languages}
+\begin{itemize}
+\item Linux and Windows versions, each available in French and English.
+\item On Windows, \texttt{maxima.bat} is used, and paths passed to Maxima use \verb|/|.
+\end{itemize}
+
+\section*{Requirements}
+Maxima, gnuplot (for graphics), and a \LaTeX{} distribution providing \texttt{pdflatex} must be installed. Their paths can be given in the \textbf{Configure} window if they are not in the PATH; TeX Live and MiKTeX normally add themselves to the PATH during installation.
+
+For the HTML export only: \texttt{make4ht} (TeX4ht), which needs to find \texttt{latex}, \texttt{tex4ht} and \texttt{t4ht}.
+
+\section*{Known limitations}
+\begin{itemize}
+\item No macOS version is provided for the moment.
+\item Animation commands (for example, \verb|wxanimate_draw| and \verb|with_slider_draw|) are not supported, since the output is a PDF/\LaTeX{} file.
+\item \verb|%o1|, \verb|%i1| and \verb|%th(n)| are not supported; use \verb|%| for the previous result.
+\item A \verb|for ... do wxplot2d(...)| loop keeps only one image per command.
+\end{itemize}
+
+\section*{Links and references}
+\subsection*{Maxima documentation}
+\url{https://maxima-french-doc.fr/documentation/}
+
+\subsection*{mac2texpdf5 software page}
+\url{https://maxima-french-doc.fr/interfaces/}
+
+\subsection*{mac2texpdf5 development repository}
+The software is developed in a GitHub repository:
+
+\url{https://github.com/michelprog59/mac2texpdf2}
+
+\subsection*{License and contact}
+The software is distributed under the MIT License (see the LICENSE file of the repository) and may be freely used, modified and redistributed.
+
+To request improvements or report bugs, you can either use GitHub directly or email me at \href{mailto:michel.gosse@free.fr}{michel.gosse@free.fr}.
+
+\end{document}
