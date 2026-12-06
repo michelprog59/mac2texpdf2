@@ -1,11 +1,14 @@
-**mac2texpdf : a utility for generating a pdf file from Maxima commands**
-**mac2texpdf3 is the version 3.0 of this program
+**mac2texpdf : a utility for generating a PDF or HTML file from Maxima commands**
 
-**Version 3.0 dated 2026-10-22**
-Author: Michel Gosse, michel.gosse@free.fr
+**mac2texpdf5 is the version 5.0 of this program**
+
+**Version 5.0 dated 2026-12-06**
+Author: Michel Gosse, [michel.gosse@free.fr](mailto:michel.gosse@free.fr)
+
+*What's new in version 5.0 (graphics assistants, HTML export, .mac export, bug fixes) is described in [news.md](news.md). Older scripts (versions 3 and 4) are kept in the [archives](archives) folder.*
 
 
-# Overview 
+# Overview
 
 This software is a utility that allows you to enter commands for the
 Maxima software (either by typing them or after a copy/paste) which
@@ -14,28 +17,36 @@ results calculated by Maxima. It also allows the export of the LaTeX
 file used to produce the PDF as well as the document images to a folder
 chosen by the user.
 
-## Screenshots 
+Since version 5.0, the same document can also be generated as an HTML
+page (formulas displayed with MathJax), and the commands of the editor
+can be saved to a `.mac` file. Four graphics assistants help to write
+`draw2d` and `draw3d` commands without knowing their syntax.
 
-<img width="596" height="629" alt="image" src="https://github.com/user-attachments/assets/f56d0bd7-d05a-4baa-a3dd-523ff36b6197" />
-<img width="677" height="885" alt="screenshot2" src="https://github.com/user-attachments/assets/1791b2ec-7d58-4c70-8139-c1a363fe0e87" />
+## Screenshots
 
-## Software Principle 
+<img width="529" height="739" alt="mac01" src="https://github.com/user-attachments/assets/4789ebb7-e084-42dd-bd8c-1f96739c9001" />
+<img width="1287" height="998" alt="mac2texpdf_pdf_html" src="https://github.com/user-attachments/assets/a8765f57-a8fb-481a-9a8e-d95d280d4089" />
 
-The software sends commands (ended by ; or $) to the Maxima computer algebra system, 
+
+## Software Principle
+
+The software sends commands (ended by ; or $) to the Maxima computer algebra system,
 which executes them and returns the result in LaTeX. The
 software retrieves this data and formats it in a LaTeX document which is
-then compiled with pdflatex. It is a Python script, which is also
+then compiled with pdflatex. For the HTML export, a dedicated copy of this
+LaTeX document is converted with make4ht (TeX4ht); the PDF generation is not
+affected. It is a Python script, which is also
 available as an executable for Windows or Linux.
 
-## Comparison with wxMaxima 
+## Comparison with wxMaxima
 
 This utility is a lightweight and fast tool that allows you to quickly
 obtain a high-quality document containing the results calculated by
-Maxima from commands entered by the user (in PDF or LaTeX format). It
+Maxima from commands entered by the user (in PDF, LaTeX or HTML format). It
 does not offer the power of wxMaxima and is not suitable for solving
 very complex exercises.
 
-## Prerequisites 
+## Prerequisites
 
 To function, the software requires:
 
@@ -50,17 +61,31 @@ To function, the software requires:
 4.  If you wish to use the source version (the Python script), then
     Python3 must also be installed on the computer.
 
+5.  *Optional, for the HTML export only*: the make4ht command (TeX4ht).
+    It needs to find latex, tex4ht and t4ht, which a standard TeX Live
+    installation provides. Without make4ht, everything else works
+    normally.
+
 *The various installations are detailed by operating system below.*
 
-# Installation for Windows 
+# Installation for Windows
 
-## Step 1: Install Maxima and add Maxima to the PATH 
+## Step 1: Install Maxima
 
 -> Download and install Maxima (version 5.49.0 or later):
 
 <https://sourceforge.net/projects/maxima/files/Maxima-Windows/5.49.0-Windows/>
 
--> Modify environment variables:
+*Note*: Gnuplot software is automatically installed at the same time as
+Maxima.
+
+Maxima is not added to the PATH by the installer. You have two options:
+
+* **Option A (simplest)**: do not modify the PATH, and give the path of
+  `maxima.bat` in the **Configure** window of the software (see
+  "Configuration" below).
+
+* **Option B**: add Maxima to the PATH:
 
 1.  Open settings: Windows Key + I
 
@@ -73,16 +98,14 @@ To function, the software requires:
 
 5.  Choose PATH and modify
 
-6.  Add the two lines at the end of the text\
-    C:\\maxima-5.49.01 \\bin\
-    C:\\maxima-5.49.01 \\gnuplot \\bin
+6.  Add the two lines at the end of the text (adapt them to the folder
+    where Maxima is installed)\
+    C:\\maxima-5.49.01\\bin\
+    C:\\maxima-5.49.01\\gnuplot\\bin
 
 7.  Validate with OK several times to close all windows
 
-*Note*: Gnuplot software is automatically installed at the same time as
-Maxima.
-
-## Step 2: Installation of a LaTeX distribution 
+## Step 2: Installation of a LaTeX distribution
 
 If LaTeX is installed, verify that the packages xcolor, listings,
 datetime2, babel, geometry, fancyhdr, lastpage, graphicx, mathtools,
@@ -94,7 +117,9 @@ directly):
 
 <https://tug.org/texlive/windows.html>
 
-## Step 3 (optional): Python installation 
+TeX Live also provides make4ht, needed for the HTML export.
+
+## Step 3 (optional): Python installation
 
 If you wish to use the Python script and not the executable, you must
 install Python (the installation also adds it to the PATH
@@ -102,30 +127,31 @@ automatically).
 
 <https://www.python.org/downloads/windows/>
 
-## Step 4: Download the mac2texpdf3-eng.exe software 
+## Step 4: Download the mac2texpdf5-eng-w.exe software
 
-Download the Windows version 
-* from the release in github (the zip file contains the python scripts and all the binaries
+Download the Windows version
+* from the release in github (the zip file contains the python scripts and all the binaries)
 * or from the page:
 
 <https://maxima-french-doc.fr/interfaces/>
 
 You just need to unzip the file and double-click on the Windows
-executable retrieved (it is called mac2texpdf3-eng-w.exe).
+executable retrieved (it is called mac2texpdf5-eng-w.exe for the English
+version and mac2texpdf5-w.exe for the French version).
 
 Windows issues sometimes a warning indicating that the software is not certified.
-To launch it, you must accept to run unknown software\...
+To launch it, you must accept to run unknown software...
 
 **Alternative with Python: download the Python script
-mac2texpdf3-eng-w.py**
+mac2texpdf5-eng-w.py**
 
 Once unzipped, you need to open a command prompt, navigate to the folder
 containing the Python file, and type the command: *python3
-mac2texpdf3-eng--w.py*
+mac2texpdf5-eng-w.py*
 
-# Installation for Linux 
+# Installation for Linux
 
-## Step 1: Install Maxima 
+## Step 1: Install Maxima
 
 If the software is not installed, you can either install it via your
 distribution's package manager, or download it from the page:
@@ -134,35 +160,44 @@ distribution's package manager, or download it from the page:
 
 The PATH is added automatically (unlike Windows).
 
-## Step 2: Install LaTeX 
+## Step 2: Install LaTeX
 
 To be done with your distribution's package manager. A complete
 installation should be performed to have all required packages.
 Otherwise, they are contained in the texlive-latex-extra package.
 
-## Step 3 (optional): Python installation 
+For the HTML export, check that the make4ht command is available
+(`make4ht --help`). It is provided by TeX Live; depending on your
+distribution, it may be in a separate package.
+
+## Step 3 (optional): Python installation
 If you wish to use the Python script and not the binary, install Python
 via your distribution's package manager.
 
-## Step 4: Download the mac2texpdf3-eng.bin software 
+## Step 4: Download the mac2texpdf5-eng.bin software
 
-Download the Linux version either 
+Download the Linux version either
 * from the releases in github (the zip file contain all the scripts and all the binaries)
 * or from the page:
 
 <https://maxima-french-doc.fr/interfaces/>
 
 You just need to unzip the file and double-click on the Linux binary
-retrieved (it is called mac2texpdf3-eng.bin).
+retrieved (it is called mac2texpdf5-eng.bin for the English version and
+mac2texpdf5.bin for the French version).
 
 **Alternative with Python: download the Python script
-mac2texpdf3-eng.py**
+mac2texpdf5-eng.py**
 
 Once unzipped, you need to open a terminal, navigate to the folder
 containing the Python file, and type the command: *python3
-mac2texpdf2-eng.py*
+mac2texpdf5-eng.py*
 
-# Using mac2texpdf3 
+*macOS: no version is provided for the moment. A first test met
+configuration problems (notably with the Maxima installation) and could
+not be continued for lack of testers. Contributions are welcome.*
+
+# Using mac2texpdf5
 
 The operation is very simple:
 
@@ -171,59 +206,101 @@ The operation is very simple:
 -   Choose the font size for the PDF that will be generated. If there
     are graphics, choose the scale for the graphics (between 0 and 1).
 
--   Click on Generate PDF
+-   Click on **GENERATE PDF**
 
--   Click on View PDF.
+-   Click on **View PDF**.
 
 -   If you want to retrieve the PDF and the corresponding LaTeX file
-    (with the document images), click on the export folder button.
+    (with the document images), click on the **Export folder (TeX + Images + PDF)** button.
 
-# an Import mac file button let you choose a mac file from Maxima. 
-All the commands of the mac file are copied in the editor.
+## The buttons
 
-## One point of attention 
+| Row | Buttons |
+|---|---|
+| 1 (PDF) | **Import .mac**, **View PDF**, **Export folder (TeX + Images + PDF)...** |
+| 2 (HTML) | **Generate HTML**, **View HTML**, **Export folder (HTML + Images)...** |
+| 3 | **Export .mac**, **Configure**, **Quit** |
 
--   Since Maxima input/output is not numbered by mac2texpdf3 software,
+-   **Import .mac** lets you choose a `.mac` file from Maxima. All the
+    commands of the file are copied in the editor.
+
+-   **Export .mac** saves the content of the editor in a `.mac` file, with
+    the name and folder of your choice.
+
+-   **Generate HTML** builds an HTML version of the document. **View HTML**
+    and **Export folder (HTML + Images)...** are enabled once the HTML is
+    generated. Formulas are displayed with MathJax, so an Internet
+    connection is needed to display them. The HTML export needs make4ht.
+
+## Graphics assistants
+
+Four buttons above the editor help to write graphics commands:
+**2D Curve**, **2D Parametric Curve**, **3D Surface** and **3D Curve**.
+
+Each one opens a form (required fields are marked with `*`). The Maxima
+code (`draw2d` or `draw3d`) is built live while you fill in the form, and
+the **Insert** button puts it into the editor at the cursor position.
+
+## Configuration
+
+The **Configure** button opens a window where you can give the command or
+the full path of Maxima, pdflatex and make4ht (optional). This is useful
+when one of them is not in the PATH. The settings are saved in:
+
+-   Linux: `~/.mac2texpdf/mac2texpdf.conf`
+-   Windows: `%APPDATA%\mac2texpdf\mac2texpdf.conf`
+
+Note that make4ht launches other programs (latex, tex4ht, t4ht), which
+must be reachable through the PATH: with TeX Live or MiKTeX, this is
+normally done by the installation.
+
+## One point of attention
+
+-   Since Maxima input/output is not numbered by mac2texpdf software,
     you cannot use %On to designate the result of the input n (%In).
-   Therefore, % is recognized by mac2texpdf3 and is the last result of the computation.
-   For example, this commands works in version 3.0
+    Therefore, % is recognized by mac2texpdf and is the last result of the computation.
+    For example, this commands works:
 
         solve(a*x^2-1=0,x);
         subst(5,a,%);
 
-   
+-   A loop such as `for ... do wxplot2d(...)` keeps only one image per
+    command.
 
-# The files of the project 
+# The files of the project
 
-- mac2texpdf3.py : the python script for Linux in french
-- mac2texpdf3-eng.py : the python script for Linux in english
-- mac2texpdf3-w.py : the python script for windows in french
-- mac2texpdf3-eng-w.py : the python script for windows in english
-- mac2texpdf3.bin : the Linux binary in french
-- mac2texpdf3-eng.bin : the Linux binary in english
-- mac2texpdf3-w.exe : the Windows binary in french
-- mac2texpdf3-eng-w.exe : the Windows binary in english
+- mac2texpdf5.py : the python script for Linux in french
+- mac2texpdf5-eng.py : the python script for Linux in english
+- mac2texpdf5-w.py : the python script for windows in french
+- mac2texpdf5-eng-w.py : the python script for windows in english
+- mac2texpdf5.bin : the Linux binary in french
+- mac2texpdf5-eng.bin : the Linux binary in english
+- mac2texpdf5-w.exe : the Windows binary in french
+- mac2texpdf5-eng-w.exe : the Windows binary in english
+- archives/v3 and archives/v4 : the scripts of the previous versions
+- news.md : what's new in each version
+- LICENSE : the MIT license
 
-# Links and references 
+# Links and references
 
-## Maxima documentation 
+## Maxima documentation
 
 <https://maxima-french-doc.fr/documentation/>
 
-## mac2texpdf3 software page 
+## mac2texpdf5 software page
 
 <https://maxima-french-doc.fr/interfaces/>
 
-## mac2texpdf3 software development site 
+## mac2texpdf5 software development site
 
 The software is under development in a GitHub repository:
 
 <https://github.com/michelprog59/mac2texpdf2>
 
-## License and contact 
+## License and contact
 
-The software is distributed under the GNU GENERAL PUBLIC LICENSE (GPL)
-v3.0 and can be used and modified freely.
+The software is distributed under the MIT License (see the LICENSE file)
+and can be used, modified and redistributed freely.
 
 For any development requests or bug reports, you can either do so
-directly on GitHub, or send me an email at michel.gosse@free.fr
+directly on GitHub, or send me an email at [michel.gosse@free.fr](mailto:michel.gosse@free.fr)
