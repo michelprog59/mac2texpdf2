@@ -1,11 +1,13 @@
+English version below
+
 # mac2texpdf : nouveautés de la version 6 par rapport à la version 5
 
 **Dernière version de développement, décembre 2026**
 
   * `mac2texpdf6.py` : version française Linux
-  * `mac2texpdf6_eng.py` : version anglaise Linux
+  * `mac2texpdf6_en.py` : version anglaise Linux
   * `mac2texpdf6-w.py` : version française Windows
-  * `mac2texpdf6-w_eng.py` : version anglaise Windows
+  * `mac2texpdf6-w_en.py` : version anglaise Windows
 
 Ce document décrit les changements entre `mac2texpdf5.py` (version 5 originale) et la version 6 (version de test actuelle, Linux et Windows).
 
@@ -57,9 +59,9 @@ La ligne « Options de rendu » comporte deux cases, décochées par défaut :
 **Latest development version, December 2026**
 
   * `mac2texpdf6.py`: French Linux version
-  * `mac2texpdf6_eng.py`: English Linux version
+  * `mac2texpdf6_en.py`: English Linux version
   * `mac2texpdf6-w.py`: French Windows version
-  * `mac2texpdf6-w_eng.py`: English Windows version
+  * `mac2texpdf6-w_en.py`: English Windows version
 
 This document describes the changes between `mac2texpdf5.py` (original version 5) and version 6 (current test version, Linux and Windows).
 
