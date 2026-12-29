@@ -1,11 +1,11 @@
 **mac2texpdf : a utility for generating a PDF or HTML file from Maxima commands**
 
-**mac2texpdf5 is the version 5.0 of this program**
+**mac2texpdf6 is the version 6.0 of this program**
 
-**Version 5.0 dated 2026-12-06**
+**Version 6.0 dated 2026-12-29**
 Author: Michel Gosse, [michel.gosse@free.fr](mailto:michel.gosse@free.fr)
 
-*What's new in version 5.0 (graphics assistants, HTML export, .mac export, bug fixes) is described in [news.md](news.md). Older scripts (versions 3 and 4) are kept in the [archives](archives) folder.*
+*What's new in version 6.0 (detailed Maxima errors, maximum run times, missing graphics reported, temporary folders cleaned up, "Sans n°" and "Sans intitulés" options) is described in [v6-news.md](v6-news.md). Version 5.0 is described in [news.md](news.md). Older scripts (versions 3, 4 and 5) are kept in the [archives](archives) folder.*
 
 
 # Overview
@@ -127,7 +127,7 @@ automatically).
 
 <https://www.python.org/downloads/windows/>
 
-## Step 4: Download the mac2texpdf5-eng-w.exe software
+## Step 4: Download the mac2texpdf6-w_en.exe software
 
 Download the Windows version
 * from the release in github (the zip file contains the python scripts and all the binaries)
@@ -136,18 +136,21 @@ Download the Windows version
 <https://maxima-french-doc.fr/interfaces/>
 
 You just need to unzip the file and double-click on the Windows
-executable retrieved (it is called mac2texpdf5-eng-w.exe for the English
-version and mac2texpdf5-w.exe for the French version).
+executable retrieved (it is called mac2texpdf6-w_en.exe for the English
+version and mac2texpdf6-w.exe for the French version).
+
+*Note: the Windows version 6 has been compiled but not yet tested on a Windows
+computer. Please report any problem on GitHub.*
 
 Windows issues sometimes a warning indicating that the software is not certified.
 To launch it, you must accept to run unknown software...
 
 **Alternative with Python: download the Python script
-mac2texpdf5-eng-w.py**
+mac2texpdf6-w_en.py**
 
 Once unzipped, you need to open a command prompt, navigate to the folder
 containing the Python file, and type the command: *python3
-mac2texpdf5-eng-w.py*
+mac2texpdf6-w_en.py*
 
 # Installation for Linux
 
@@ -174,7 +177,7 @@ distribution, it may be in a separate package.
 If you wish to use the Python script and not the binary, install Python
 via your distribution's package manager.
 
-## Step 4: Download the mac2texpdf5-eng.bin software
+## Step 4: Download the mac2texpdf6_en.bin software
 
 Download the Linux version either
 * from the releases in github (the zip file contain all the scripts and all the binaries)
@@ -183,28 +186,34 @@ Download the Linux version either
 <https://maxima-french-doc.fr/interfaces/>
 
 You just need to unzip the file and double-click on the Linux binary
-retrieved (it is called mac2texpdf5-eng.bin for the English version and
-mac2texpdf5.bin for the French version).
+retrieved (it is called mac2texpdf6_en.bin for the English version and
+mac2texpdf6.bin for the French version).
 
 **Alternative with Python: download the Python script
-mac2texpdf5-eng.py**
+mac2texpdf6_en.py**
 
 Once unzipped, you need to open a terminal, navigate to the folder
 containing the Python file, and type the command: *python3
-mac2texpdf5-eng.py*
+mac2texpdf6_en.py*
 
 *macOS: no version is provided for the moment. A first test met
 configuration problems (notably with the Maxima installation) and could
 not be continued for lack of testers. Contributions are welcome.*
 
-# Using mac2texpdf5
+# Using mac2texpdf6
 
 The operation is very simple:
 
 -   Enter a series of Maxima commands in the text area. Each command must end with ; or $
 
 -   Choose the font size for the PDF that will be generated. If there
-    are graphics, choose the scale for the graphics (between 0 and 1).
+    are graphics, choose the scale for the graphics (between 0.1 and 1.0).
+
+-   Optionally, in the rendering options line, tick **Sans n°** (removes the
+    "Calcul N" headings) and/or **Sans intitulés** (removes the "Commande :",
+    "Résultat :" and "Affichage :" labels). Both are unticked by default and
+    apply to the PDF and to the HTML. Commands, results, outputs and images
+    are always kept.
 
 -   Click on **GENERATE PDF**
 
@@ -267,18 +276,27 @@ normally done by the installation.
 -   A loop such as `for ... do wxplot2d(...)` keeps only one image per
     command.
 
+-   Maxima is limited to 120 s and pdflatex to 180 s (constants `DELAI_MAXIMA`
+    and `DELAI_LATEX` at the top of the script). When a limit is exceeded, a
+    message is displayed instead of freezing the interface.
+
+-   If Maxima fails, the error window shows the last lines of its output. A
+    graphic that could not be generated is reported in the PDF instead of
+    making LaTeX fail.
+
 # The files of the project
 
-- mac2texpdf5.py : the python script for Linux in french
-- mac2texpdf5-eng.py : the python script for Linux in english
-- mac2texpdf5-w.py : the python script for windows in french
-- mac2texpdf5-eng-w.py : the python script for windows in english
-- mac2texpdf5.bin : the Linux binary in french
-- mac2texpdf5-eng.bin : the Linux binary in english
-- mac2texpdf5-w.exe : the Windows binary in french
-- mac2texpdf5-eng-w.exe : the Windows binary in english
-- archives/v3 and archives/v4 : the scripts of the previous versions
-- news.md : what's new in each version
+- mac2texpdf6.py : the python script for Linux in french
+- mac2texpdf6_en.py : the python script for Linux in english
+- mac2texpdf6-w.py : the python script for windows in french
+- mac2texpdf6-w_en.py : the python script for windows in english
+- mac2texpdf6.bin : the Linux binary in french
+- mac2texpdf6_en.bin : the Linux binary in english
+- mac2texpdf6-w.exe : the Windows binary in french
+- mac2texpdf6-w_en.exe : the Windows binary in english
+- archives/v3, archives/v4 and archives/v5 : the scripts of the previous versions
+- v6-news.md : what's new in version 6
+- news.md : what's new in version 5
 - LICENSE : the MIT license
 
 # Links and references
@@ -287,11 +305,11 @@ normally done by the installation.
 
 <https://maxima-french-doc.fr/documentation/>
 
-## mac2texpdf5 software page
+## mac2texpdf6 software page
 
 <https://maxima-french-doc.fr/interfaces/>
 
-## mac2texpdf5 software development site
+## mac2texpdf6 software development site
 
 The software is under development in a GitHub repository:
 
