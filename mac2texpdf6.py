@@ -1236,7 +1236,7 @@ ASSISTANTS = [
 class YamwiApp:
     def __init__(self, root):
         self.root = root
-        self.root.title("Éditeur Maxima vers LaTeX et PDF - v8.0")
+        self.root.title("Éditeur Maxima vers LaTeX et PDF - v6.0")
         self.root.geometry("720x870")
         self.pdf_generated_path = None
         self.tmp_dir = None
